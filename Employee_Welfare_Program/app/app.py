@@ -4,17 +4,15 @@ import asyncio
 import nest_asyncio
 nest_asyncio.apply()
 import streamlit as st
-import pandas as pd
-import numpy as np
-import plotly.graph_objects as go
 from pathlib import Path
-from datetime import datetime, timedelta
+from datetime import datetime
 from dashboard import dashboard_visuals
 from marketplace import marketplace_items
+from reimburse import upload_invoice
 
 
 sys.path.insert(0, str(Path.cwd()))
-from agents.chat import load_chat_history, get_response, update_chat_memmory, clear_chat_hisrory
+from agents.chat_agent import load_chat_history, get_response, update_chat_memmory, clear_chat_hisrory
 
 
 config_path = Path(__file__).parent.parent / "config" / "config.json"
@@ -41,7 +39,8 @@ def marketplace():
 def reimburse():
     # Reimbursement window
     st.header("💲 Reimbursement")
-    st.success(f"Hello, {user_name}! Claim your expense by submitting the invoice.")
+    st.success(f"Hello, {user_name}! Claim your expense by uploading the invoice.")
+    upload_invoice()
 
 def chat_bot():
     """
@@ -50,7 +49,7 @@ def chat_bot():
     left, right = st.columns([8,2])
     with left:    
         # Chat assistant window
-        st.header("💬 Chat Assistant")
+        st.header("🤖 Chat Assistant")
     with right:
         if st.button("🧹 Clear Chat", width="stretch"):
             clear_chat_hisrory()

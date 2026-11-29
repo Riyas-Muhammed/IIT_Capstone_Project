@@ -122,7 +122,7 @@ def marketplace_items():
         if "cart_product" not in st.session_state:
                     st.session_state.cart_product = None
 
-        COLS_PER_ROW = 4
+        COLS_PER_ROW = 3
         rows = [df.iloc[i:i+COLS_PER_ROW] for i in range(0, len(df), COLS_PER_ROW)]
 
         for row in rows:
