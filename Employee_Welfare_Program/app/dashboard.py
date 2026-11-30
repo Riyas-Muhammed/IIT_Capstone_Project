@@ -73,8 +73,8 @@ def dashboard_visuals():
     pc1, pc2 = st.columns([1, 2])
     with pc1:
         st.subheader("Points Utilisation")
-        st.plotly_chart(pie_fig, use_container_width=True)
+        st.plotly_chart(pie_fig, width="stretch")
     with pc2:
         st.subheader("Monthly Spend")
-        st.plotly_chart(bar_fig, use_container_width=True)
+        st.plotly_chart(bar_fig, width="stretch")
     st.divider()

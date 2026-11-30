@@ -24,7 +24,8 @@
     "chat_history": "data/chat_history.json",
     "cart_path": "data/cart.json",
     "points_allocated": 25000,
-    "points_utilised": 1500,
-    "points_available": 23500,
-    "employee": "Muhammed Riyas"
+    "points_utilised": 3500,
+    "points_available": 21500,
+    "employee": "Muhammed Riyas",
+    "gender": "Male"
 }
