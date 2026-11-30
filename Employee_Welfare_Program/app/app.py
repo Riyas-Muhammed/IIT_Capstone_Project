@@ -9,6 +9,8 @@ from datetime import datetime
 from dashboard import dashboard_visuals
 from marketplace import marketplace_items
 from reimburse import upload_invoice
+from orders import order_history
+from cart import cart_items
 
 
 sys.path.insert(0, str(Path.cwd()))
@@ -77,6 +79,24 @@ def chat_bot():
                 st.write(reply)
         update_chat_memmory({"role": "assistant", "content": reply, "datetime": datetime.now().isoformat()})
         
+def orders():
+    """
+    Previous orders
+    """
+    # Order History
+    st.header("🗃️ Order History")
+    st.success(f"Hello, {user_name}! Here is your previous orders.")
+    order_history()
+
+def cart_menu():
+    """
+    items in cart
+    """
+    # Cart
+    st.header("🛒 Cart")
+    st.success(f"Hello, {user_name}! Here is your Cart.")
+    cart_items()
+
 
 # 1. Page Configuration & Header
 st.set_page_config(page_title="Employee Welfare Program", layout="wide")
@@ -85,7 +105,7 @@ with left:
     st.title("👩‍💻Employee Welfare Program")
     st.write("Better workdays start with better support.")
 with right:
-    if st.button("🧑‍💼Acount", use_container_width=True):
+    if st.button("🧑‍💼Acount", width="stretch"):
         st.session_state["page"] = "Account"
     
     if cart_path.exists() and cart_path.stat().st_size > 0:
@@ -95,8 +115,11 @@ with right:
     else:
         cart_count = 0
     
-    if st.button(f"🛒 Cart ({cart_count})", use_container_width=True):
+    if st.button(f"🛒 Cart ({cart_count})", 
+                 width="stretch", 
+                 type="primary" if st.session_state.get("page") == "Cart" else "secondary"):
         st.session_state["page"] = "Cart"
+        st.rerun()
 st.divider()
 # 2. Sidebar Layout for Inputs
 st.sidebar.header(f"Welcome {user_name}!")
@@ -131,7 +154,9 @@ elif st.session_state.page == "Reimburse":
     reimburse()
 elif st.session_state.page == "ChatBot":
     chat_bot()
+elif st.session_state.page == "Orders":
+    orders()
 elif st.session_state.page == "Account":
     dashboard()
 elif st.session_state.page == "Cart":
-    dashboard()
+    cart_menu()

@@ -22,7 +22,7 @@ except ImportError:
 sys.path.insert(0, str(Path.cwd()))
 from modules.llm import get_llm
 from prompts.chat_prompt import chat_agent_prompt
-
+from mcpserver.tools import mcp_tools
 
 config_path = Path(__file__).parent.parent / "config" / "config.json"
 with open(config_path, "r") as f:
@@ -57,24 +57,6 @@ def clear_chat_hisrory():
         json.dump([], f, indent=4)
     
 
-
-async def mcp_tools(mcp_client: Client) -> list:
-    """List tools from an already-open MCP client."""
-    discovered = await mcp_client.list_tools()
-    tools = []
-    for tool in discovered:
-        schema = getattr(tool, "input_schema", None)
-        if schema is None:
-            schema = tool.inputSchema
-        tools.append({"type": "function", "function": {
-            "name": tool.name,
-            "description": tool.description or tool.name,
-            "parameters": schema,
-            "strict": False,
-        }})
-    return tools
-
-
 async def get_response(query: str) -> str:
     from langchain_core.messages import SystemMessage, HumanMessage, ToolMessage
 
@@ -108,4 +90,3 @@ async def get_response(query: str) -> str:
                 print(f"[Tool called] : {tool_call['name']}")
         print(response.content)
     return response.content
-

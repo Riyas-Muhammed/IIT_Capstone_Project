@@ -1,11 +1,12 @@
+import sys
 import json
-import openpyxl
 import streamlit as st
 import pandas as pd
-import numpy as np
-import plotly.graph_objects as go
 from pathlib import Path
-from datetime import datetime, timedelta
+
+sys.path.insert(0, str(Path.cwd()))
+from mcpserver.mcp_server import update_points
+from modules.utils import update_order_history
 
 def marketplace_items():
     config_path = Path(__file__).parent.parent / "config" / "config.json"
@@ -29,34 +30,7 @@ def marketplace_items():
         with open(cart_path, "w") as f:
             json.dump(cart, f, indent=2)
 
-    def update_point(spend: int):
-        """spend= used points"""
-        # 1. Change the value (including nested keys or list items)
-        allocated = int(config["points_allocated"])
-        utilised = spend + int(config["points_utilised"])
-        balance = allocated - utilised
-        config["points_utilised"] = utilised
-        config["points_available"] = balance
-        
-        # 2. Write the updated dictionary back to the file
-        with open(config_path, "w", encoding="utf-8") as file:
-            json.dump(config, file, indent=4)
-
-    def update_order_history(product, order_type):
-        wb_path = config["order_history"]
-        wb = openpyxl.load_workbook(wb_path)
-        ws = wb.active
-
-        new_row = [datetime.now().isoformat(), 
-                product["Product Name"],product["Description"], 
-                product["Product Type"], product["Category"], 
-                product["Sub Category"], product["Price in INR"], 
-                product["Expiry"], 
-                (datetime.now() + timedelta(days=product["Delivery in Days"])).isoformat(),
-                    order_type]
-        ws.append(new_row)
-        wb.save(wb_path)
-
+    
     @st.dialog("Order Confirmation")
     def show_product_dialog(product):
         img_path = Path(str(product["Image path"]).strip())
@@ -74,8 +48,8 @@ def marketplace_items():
         st.markdown(f"**Points available:** {points}")
         if int(points) > int(product['Price in INR']):
             st.warning("Please confirm your purchase below.")
-            if st.button("Confirm Purchase", type="primary", use_container_width=True):
-                update_point(int(product['Price in INR']))
+            if st.button("Confirm Purchase", type="primary", width="stretch"):
+                update_points(int(product['Price in INR']))
                 update_order_history(product, "Marketplace")
                 st.success("Order placed successfully!")
                 st.session_state.buy_product = None
@@ -102,13 +76,13 @@ def marketplace_items():
         st.warning("Please proceed to add the item to cart.")
         col1, col2 = st.columns(2)
         with col1:
-            if st.button("Proceed", type="primary", use_container_width=True):
+            if st.button("Proceed", type="primary", width="stretch"):
                 add_to_cart(product)
                 st.session_state.cart_product = None
                 st.toast("Item added to your Cart!", icon="✅")
                 st.rerun()
         with col2:
-            if st.button("Cancel", use_container_width=True):
+            if st.button("Cancel", width="stretch"):
                 st.session_state.cart_product = None
                 st.rerun()
 
@@ -134,9 +108,9 @@ def marketplace_items():
                     if not img_path.is_absolute():
                         img_path = Path(__file__).parent.parent / img_path
                     if img_path.exists():
-                        st.image(str(img_path), use_container_width=False)
+                        st.image(str(img_path), width="stretch")
                     else:
-                        st.image("https://via.placeholder.com/300x200?text=No+Image", use_container_width=False)
+                        st.image("https://via.placeholder.com/300x200?text=No+Image", width="stretch")
 
                     st.markdown(f"**{product['Product Name']}**")
                     st.markdown(f"{product['Category']}  -  {product['Product Type']}")

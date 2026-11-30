@@ -294,7 +294,7 @@ def update_points(points_utilised: int):
     """
     # Calculate the balance points
     allocated = int(config["points_allocated"])
-    utilised = points_utilised + int(config["points_utilised"])
+    utilised = int(config["points_utilised"] + points_utilised)
     balance = allocated - utilised
     config["points_utilised"] = utilised
     config["points_available"] = balance

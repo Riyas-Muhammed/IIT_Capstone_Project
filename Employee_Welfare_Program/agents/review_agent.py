@@ -14,23 +14,8 @@ with open(config_path, "r") as f:
 sys.path.insert(0, str(Path.cwd()))
 from prompts.reviewer_prompt import invoice_agent_prompt
 from modules.llm import get_llm
+from mcpserver.tools import mcp_tools
 
-
-async def mcp_tools(mcp_client: Client) -> list:
-    """List tools from an already-open MCP client."""
-    discovered = await mcp_client.list_tools()
-    tools = []
-    for tool in discovered:
-        schema = getattr(tool, "input_schema", None)
-        if schema is None:
-            schema = tool.inputSchema
-        tools.append({"type": "function", "function": {
-            "name": tool.name,
-            "description": tool.description or tool.name,
-            "parameters": schema,
-            "strict": False,
-        }})
-    return tools
 
 async def get_invoice_status(file_path: str) -> str:
     from langchain_core.messages import SystemMessage, ToolMessage
