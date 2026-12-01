@@ -1,10 +1,9 @@
-from langchain_classic.retrievers import MultiQueryRetriever
-from modules.llm import get_embedding_model
-from langchain_openai import ChatOpenAI
 
 def get_retriever(vectorstore, config):
+    """
+    Retrieve the context from vectorstore
+    """
 
-    provider = config["provider"]
     retriever_type = config.get("retriever").get("type")
 
     if retriever_type == "base":

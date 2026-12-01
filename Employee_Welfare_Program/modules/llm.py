@@ -18,6 +18,9 @@ with open(config_path, "r") as f:
     config = json.load(f)
 
 def get_llm():
+    """
+    Get llm client by provider
+    """
     provider = config["provider"]
     api_key = os.getenv("API_KEY")
     base_url = os.getenv("BASE_URL")
@@ -40,6 +43,9 @@ def get_llm():
 
     
 def get_embedding_model(provider: str):
+    """
+    Get embadding model by provider
+    """
     provider = provider.lower()
 
     if provider == "openai":
