@@ -6,6 +6,7 @@ nest_asyncio.apply()
 import streamlit as st
 from pathlib import Path
 from datetime import datetime
+
 from dashboard import dashboard_visuals
 from marketplace import marketplace_items
 from reimburse import upload_invoice
@@ -15,6 +16,7 @@ from cart import cart_items
 
 sys.path.insert(0, str(Path.cwd()))
 from agents.chat_agent import load_chat_history, get_response, update_chat_memmory, clear_chat_hisrory
+
 
 
 config_path = Path(__file__).parent.parent / "config" / "config.json"
@@ -97,7 +99,7 @@ def cart_menu():
     st.success(f"Hello, {user_name}! Here is your Cart.")
     cart_items()
 
-
+        
 # 1. Page Configuration & Header
 st.set_page_config(page_title="Employee Welfare Program", layout="wide")
 left, right = st.columns([8,2])
@@ -116,8 +118,8 @@ with right:
         cart_count = 0
     
     if st.button(f"🛒 Cart ({cart_count})", 
-                 width="stretch", 
-                 type="primary" if st.session_state.get("page") == "Cart" else "secondary"):
+                width="stretch", 
+                type="primary" if st.session_state.get("page") == "Cart" else "secondary"):
         st.session_state["page"] = "Cart"
         st.rerun()
 st.divider()
