@@ -5,17 +5,14 @@ import streamlit as st
 
 sys.path.insert(0, str(Path.cwd()))
 from mcpserver.mcp_server import update_points
-from modules.utils import update_order_history
-
-config_path = Path(__file__).parent.parent / "config" / "config.json"
-with open(config_path, "r") as f:
-    config = json.load(f)
+from modules.utils import update_order_history, load_config
 
 
 def delete_cart_item(item_index):
     """
     Delete the item from cart list based on index
     """
+    config = load_config()
     file_path = Path(config["cart_path"])
     with open(file_path, "r") as f:
         cart = json.load(f)
@@ -26,6 +23,8 @@ def delete_cart_item(item_index):
         json.dump(cart, f, indent=4)
 
 def cart_items():
+    """Visualise the items in Cart"""
+    config = load_config()
     file_path = Path(config["cart_path"])
     with open(file_path, "r") as f:
         cart_items = json.load(f)

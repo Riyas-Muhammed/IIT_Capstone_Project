@@ -78,5 +78,15 @@
         "role": "assistant",
         "content": "According to the policy, employees can purchase approved products through the marketplace using their annual benefits. However, the program does not specifically mention gifting products to others. Therefore, it would be advisable to check with your HR department for clarification on whether gifting purchased products to friends is allowed.",
         "datetime": "2026-12-01T12:03:32.389951"
+    },
+    {
+        "role": "user",
+        "content": "what is the objective of this program?",
+        "datetime": "2026-12-08T12:32:57.396288"
+    },
+    {
+        "role": "assistant",
+        "content": "The objective of the Employee Welfare Program (EWP) is to enhance employee well-being by providing a variety of benefits and services, such as health and wellness programs, financial assistance, and other supports aimed at improving the overall quality of life for employees. This program is designed to promote a positive work environment, increase employee satisfaction, and support their physical, mental, and financial health.",
+        "datetime": "2026-12-08T12:33:05.071748"
     }
 ]

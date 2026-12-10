@@ -8,6 +8,8 @@ from agents.review_agent import get_invoice_status
 
 
 def show_claim_milestones(status: str) -> None:
+    """Visualise the invoice review status in status section"""
+    
     stages = ["Draft", "Submitted", "Under Review", "Approved", "Paid"]
 
     if status == "Rejected":
@@ -93,6 +95,8 @@ def show_claim_milestones(status: str) -> None:
   
 
 def upload_invoice():
+    """Read the uploaded invoice and review. Return the status Approved/Rejected"""
+
     comment = {
             "Draft": "Brows and upload your invoice. Only PDF format is allowed with max 10 MB size.",
             "Submitted": "Invoice uploaded successfully. Please submit for the reivew",

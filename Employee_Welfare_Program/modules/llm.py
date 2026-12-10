@@ -2,20 +2,15 @@
 This module setup the llm based on the llm provider
 """
 import os
-import json
 import ollama
 from dotenv import load_dotenv
-from openai import OpenAI
 from pathlib import Path 
-from langchain_openai import ChatOpenAI,OpenAIEmbeddings
-from langchain_ollama import ChatOllama
-
+from langchain_openai import ChatOpenAI, OpenAIEmbeddings
+from langchain_ollama import ChatOllama, OllamaEmbeddings
+from modules.utils import load_config
 
 load_dotenv(Path.cwd()/"config"/".env")
-
-config_path = Path.cwd() / "config" / "config.json"
-with open(config_path, "r") as f:
-    config = json.load(f)
+config = load_config()
 
 def get_llm():
     """
@@ -35,7 +30,7 @@ def get_llm():
     
     elif provider == "ollama":
         # print("Loading llm model...")
-        client = ChatOllama(model=config[provider]["model"])
+        client = ChatOllama(model=config[provider]["llm_model"])
         return client
         #return config["ollama"]["llm_model"]
     else:
@@ -57,6 +52,7 @@ def get_embedding_model(provider: str):
         return OpenAIEmbeddings(model=config["openai"]["embed_model"], api_key=api_key, base_url=base_url)
      
     elif provider == "ollama":
-        print("Ollama ebedding code is missing")
+        print("Loading Ollama embedding model...")
+        return OllamaEmbeddings(model=config["ollama"]["embed_model"])
     else:
         raise ValueError(f"Unsupported embedding provider: {provider}")

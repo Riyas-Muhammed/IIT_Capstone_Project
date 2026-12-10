@@ -1,12 +1,5 @@
-"""
-modules/embedder.py
--------------------
-Purpose:
-    Handles text embeddings and local vector store management.
-"""
 import os
 from typing import List, Optional
-# from langchain_community.vectorstores import FAISS, Chroma, Pinecone as LC_Pinecone
 
 from langchain_community.vectorstores import FAISS, Chroma
 

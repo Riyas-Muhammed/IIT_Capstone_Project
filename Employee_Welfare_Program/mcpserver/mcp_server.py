@@ -23,17 +23,13 @@ from modules.loader import load_document
 from modules.splitter import split_documents
 from modules.embedder import build_or_update_vectorstore
 from modules.retriever import get_retriever
-
+from modules.utils import load_config
 
 from fastmcp import FastMCP
 mcp = FastMCP(name="EWP_MCP_Server")
 
-config_path = Path.cwd() / "config" / "config.json"
-with open(config_path, "r") as f:
-    config = json.load(f)
-
 @mcp.tool
-def policy_context(user_prompt: str, config=config) -> str:
+def policy_context(user_prompt: str) -> str:
     """
     Search the Employee Welfare Program policy document and return the most
     relevant passages for the employee's question.
@@ -50,6 +46,7 @@ def policy_context(user_prompt: str, config=config) -> str:
     Relevant policy excerpts as a single string. Cite any section reference
     returned with the text in your answer.
     """
+    config = load_config()
     doc_path = config["policy_path"]
     docs = load_document(doc_path)
     chunks = split_documents(docs)
@@ -75,6 +72,7 @@ def chat_history() -> list[dict] | None:
     An empty list means no prior conversation was found; do not assume one
     exists.
     """
+    config = load_config()
     try:
         memory_path = config["chat_history"]
         with open(memory_path, "r") as f:
@@ -97,6 +95,7 @@ def order_history() -> pd.DataFrame:
     DataFrame where each row is one order line. Key columns include order
     date, product name, quantity, points spent, and order status. 
     """
+    config = load_config()
     order_history = pd.read_excel(config["order_history"])
     return order_history
 
@@ -116,6 +115,7 @@ def products_info() -> pd.DataFrame:
     DataFrame with one row per product. Key columns include product name,
     category, description, point cost / price, and availability status.
     """
+    config = load_config()
     product_info = pd.read_excel(config["products_DB"])
     return product_info
 
@@ -132,6 +132,7 @@ def cart_info() -> list[dict] | None:
     report an empty cart only when this tool confirms it, not by assumption.
     This tool is read-only; it cannot add or remove items.
     """
+    config = load_config()
     try:
         cart_path = config["cart_path"]
         with open(cart_path, "r") as f:
@@ -156,6 +157,7 @@ def employee_info() -> dict:
     Points utilised by this employee during the year,
     Balance points available for this employee for this year.
     """
+    config = load_config()
     points = {
         "Employee Name": config["employee"],
         "Gender": config["gender"],
@@ -242,6 +244,7 @@ def update_order_history(invoice_details: dict):
         to complete the transaction and update the employee's balance.
 
     """
+    config = load_config()
     wb_path = config["order_history"]
     wb = openpyxl.load_workbook(wb_path)
     ws = wb.active
@@ -293,12 +296,14 @@ def update_points(points_utilised: int):
         employee_info and report the new points_available to the employee.
     """
     # Calculate the balance points
+    config = load_config()
     allocated = int(config["points_allocated"])
     utilised = int(config["points_utilised"] + points_utilised)
     balance = allocated - utilised
     config["points_utilised"] = utilised
     config["points_available"] = balance
-    
+
+    config_path = Path.cwd() / "config" / "config.json"
     # Write the updated dictionary back to the file
     with open(config_path, "w", encoding="utf-8") as file:
         json.dump(config, file, indent=4)

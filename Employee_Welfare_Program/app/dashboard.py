@@ -1,13 +1,16 @@
-import json
+import sys
 import streamlit as st
 import pandas as pd
 import plotly.graph_objects as go
 from pathlib import Path
 
+sys.path.insert(0, str(Path.cwd()))
+from modules.utils import load_config
+
 def dashboard_visuals():
-    config_path = Path(__file__).parent.parent / "config" / "config.json"
-    with open(config_path, "r") as f:
-        config = json.load(f)
+    """Visualise the point utilisation with charts in home screen"""
+    
+    config = load_config()
 
     # Points utilisation pie chart
     points_allocated = config.get('points_allocated', 0)
