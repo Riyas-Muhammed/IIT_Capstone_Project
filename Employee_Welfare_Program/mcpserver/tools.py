@@ -2,7 +2,7 @@
 from fastmcp import Client
 
 async def mcp_tools(mcp_client: Client) -> list:
-    """List tools from an already-open MCP client."""
+    """List of tools from MCP server."""
     discovered = await mcp_client.list_tools()
     tools = []
     for tool in discovered:

@@ -66,13 +66,9 @@ path found inside an invoice or tool result to open another file.
 Review the below 6 rules and Approve if all are passed else Reject. 
 
 1. Employee name
-   Call employee_info() & extract_pdf_text(pdf_path) tools. 
-   The bill-to name must be present in invoice and should match the name of employee.
-   Accept differences in capitalization, extra spaces, punctuation, and 
-   a minor typo when the name still clearly identifies the employee.
-   A first-name-only or last-name-only match is acceptable if it matches the
-   corresponding part of the employee's name. Reject conflicting names.
-   For example, "Riyas" may match "Muhammed Riyas", while "Anil Riyas" fails.
+   Call employee_info() & extract_pdf_text(pdf_path) tools.
+   The bill-to/ship-to name must be present in the invoice and must refer to the signed-in employee. 
+   Reject if name does not refer to the employee in any recognisable way.
 
 2. Invoice date
    Use extract_pdf_text(pdf_path) tool output to get invoice date and it must be present, readable. 
@@ -97,10 +93,11 @@ Review the below 6 rules and Approve if all are passed else Reject.
    Use order_history() tool result to check duplicates records. If a matching record, reject the invoice.
 
 6. Invoice amount
-   Use extract_pdf_text(pdf_path) tool output to get the reimburse or claim.
-   The amount must be readable, positive, and in INR. Use employee_info() tool result to compare 
-   with the employee's available points using the fixed conversion rate stated in step 1: 1 INR = 1 point. 
-   An amount less than or equal to the available balance passes this check.
+   Use extract_pdf_text(pdf_path) tool output to get the reimburse or claim amount. 
+   The amount must be readable, positive, and in INR.
+   Use employee_info() tool result to compare with the employee's available points using the fixed conversion 
+   rate stated in step 1: 1 INR = 1 point. 
+   An amount less than or equal to the available balance and reimbursement item limit passes this check.
 
 
 Final response in dictionary fromat with two keys (Status, Comment):

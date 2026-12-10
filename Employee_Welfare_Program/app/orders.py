@@ -1,17 +1,16 @@
 import sys
-import json
 import pandas as pd
 from pathlib import Path
 import streamlit as st
 
 sys.path.insert(0, str(Path.cwd()))
-
-config_path = Path(__file__).parent.parent / "config" / "config.json"
-with open(config_path, "r") as f:
-    config = json.load(f)
+from modules.utils import load_config
 
 
 def order_history():
+    """Visualise the previouse orders in order history window"""
+
+    config = load_config()
     file_path = Path(config["order_history"])
     df = pd.read_excel(file_path)
     if len(df) > 1:

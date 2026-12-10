@@ -43,6 +43,9 @@ def load_url(url: str) -> List[Document]:
 
 
 def load_document(path_or_url: str) -> List[Document]:
+    """
+    Load and read the document based on its type
+    """
     if path_or_url.startswith("http://") or path_or_url.startswith("https://"):
         return load_url(path_or_url)
     if not os.path.exists(path_or_url):

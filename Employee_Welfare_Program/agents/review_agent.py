@@ -7,15 +7,13 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-config_path = Path(__file__).parent.parent / "config" / "config.json"
-with open(config_path, "r") as f:
-    config = json.load(f)
-
 sys.path.insert(0, str(Path.cwd()))
 from prompts.reviewer_prompt import invoice_agent_prompt
 from modules.llm import get_llm
 from mcpserver.tools import mcp_tools
+from modules.utils import load_config
 
+config = load_config()
 
 async def get_invoice_status(file_path: str) -> str:
     from langchain_core.messages import SystemMessage, ToolMessage

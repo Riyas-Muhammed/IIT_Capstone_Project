@@ -6,13 +6,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path.cwd()))
 from mcpserver.mcp_server import update_points
-from modules.utils import update_order_history
+from modules.utils import update_order_history, load_config
 
 def marketplace_items():
-    config_path = Path(__file__).parent.parent / "config" / "config.json"
-    with open(config_path, "r") as f:
-        config = json.load(f)
-
+    """Read the product database and visualise in marketplace window"""
+    
+    config = load_config()
     user_name = config.get('employee')
     points = config.get('points_available')
     data_path = Path(__file__).parent.parent / config["products_DB"]
