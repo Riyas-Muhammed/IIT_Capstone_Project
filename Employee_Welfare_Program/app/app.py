@@ -15,8 +15,7 @@ from cart import cart_items
 from chatbot import chat_assistant
 
 sys.path.insert(0, str(Path.cwd()))
-#from agents.chat_agent import load_chat_history, get_response, update_chat_memmory, clear_chat_hisrory
-from modules.utils import load_config, clear_chat_hisrory
+from modules.utils import load_config, clear_chat_history
 
 config = load_config()
 cart_path = Path(__file__).parent.parent / config["cart_path"]
@@ -51,30 +50,12 @@ def chat_bot():
         st.header("🤖 Chat Assistant")
     with right:
         if st.button("🧹 Clear Chat", width="stretch"):
-            clear_chat_hisrory()
+            clear_chat_history()
             st.session_state.messages = []
             st.rerun()
     st.success(f"Hello, {user_name}! Chat with AI assistant for your queries.")
     chat_assistant()
-    # # Scrollable container for chat messages
-    # chat_container = st.container(height=500, border=True)
 
-    # # Store messages across app reruns
-    # with chat_container:
-    #     load_chat_history()
-    # # Accept a new message
-    # if prompt := st.chat_input("Type your question here..."):
-    #     st.session_state.messages.append({"role": "user", "content": prompt})
-    #     with chat_container:
-    #         with st.chat_message("user"):
-    #             st.write(prompt)
-    #     update_chat_memmory({"role": "user", "content": prompt, "datetime": datetime.now().isoformat()})
-    #     reply = asyncio.run(get_response(prompt))
-    #     st.session_state.messages.append({"role": "assistant", "content": reply})
-    #     with chat_container:
-    #         with st.chat_message("assistant"):
-    #             st.write(reply)
-    #     update_chat_memmory({"role": "assistant", "content": reply, "datetime": datetime.now().isoformat()})
         
 def orders():
     """
