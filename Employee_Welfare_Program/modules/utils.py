@@ -29,7 +29,7 @@ def update_chat_memmory(conversation: dict):
     with open(chat_history_path, "w") as f:
         json.dump(memmory, f, indent=4)
 
-def clear_chat_hisrory():
+def clear_chat_history():
     """Clear all the conversations saved in the json file"""
     config = load_config()
     chat_history_path = Path(__file__).parent.parent / config["chat_history"]

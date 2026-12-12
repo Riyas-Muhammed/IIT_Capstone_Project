@@ -197,7 +197,8 @@ Controls the LLM provider, model names, retriever settings, file paths, and the 
     "embed_model": "openai_text_embedding_3_small"
   },
   "ollama": {
-    "llm_model": "mistral"
+    "llm_model": "qwen2.5:7b",
+    "embed_model": "nomic-embed-text"
   },
   "retriever": { "top_k": 1 },
   "points_allocated": 25000,
